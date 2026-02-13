@@ -49,3 +49,36 @@ body {
     border-radius: 10px;
     margin-top: 20px;
   }
+  
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 1.5em;
+      padding: 0 10px;
+    }
+  
+    .yes-button, .no-button {
+      font-size: 1.2em;
+      padding: 8px 16px;
+    }
+  
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+  
+    .yes-button {
+      margin-right: 0;
+    }
+  }
+  
+  @media (min-width: 601px) and (max-width: 1024px) {
+    h1 {
+      font-size: 2em;
+    }
+  
+    .yes-button, .no-button {
+      font-size: 1.3em;
+    }
+  }

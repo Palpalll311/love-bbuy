@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knew you would say yes!</title>
+    <link rel="stylesheet" href="./yes_style.css">
+</head>
+<body>
+    <!-- Audio Background - Continue musik -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/blue.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="container">
+        <h1 class="header_text">Knew you would say yes!</h1>
+        <p class="sub_text" style="color: blue;">
+            I love you so much and Now i want you click 
+            <a href="index2.html">this</a>
+            <!-- <a href="index2.html">forever</a>. -->
+        </p>   
+        <div class="gif_container">
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3c3l5ODh3ZGN6NHhhaDE2Mjg1ZjkwOXczdDFxbWM3dTBtaW9zaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9XY4f3FgFTT4QlaYqa/giphy.gif">
+        </div>
+    </div>
+    
+    <script>
+        // Music Management - Continue musik tanpa terputus
+        function setupMusic() {
+            const music = document.getElementById('backgroundMusic');
+            
+            // Restore musik dari localStorage jika ada
+            const savedTime = localStorage.getItem('musicCurrentTime');
+            const wasPlaying = localStorage.getItem('musicPlaying') === 'true';
+            
+            if (music) {
+                if (wasPlaying && savedTime) {
+                    music.currentTime = parseFloat(savedTime);
+                    music.play().catch(error => {
+                        console.log('Playback failed', error);
+                    });
+                }
+                
+                // Simpan state musik setiap detik
+                setInterval(() => {
+                    if (!music.paused) {
+                        localStorage.setItem('musicCurrentTime', music.currentTime);
+                        localStorage.setItem('musicPlaying', 'true');
+                    }
+                }, 1000);
+                
+                // Play musik saat user klik pertama kali (jika belum playing)
+                if (!wasPlaying) {
+                    document.addEventListener('click', function startMusic() {
+                        if (music.paused) {
+                            music.play().catch(error => {
+                                console.log('Autoplay prevented', error);
+                            });
+                        }
+                        document.removeEventListener('click', startMusic);
+                    }, { once: true });
+                }
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', setupMusic);
+    </script>
+</body>
+</html>
